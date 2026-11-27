@@ -65,6 +65,10 @@ Persistência com `localStorage`. Entrada por voz com a Web Speech API. Deploy e
 > real, LLM para respostas técnicas, integração com o estoque em tempo real e identificação de produto
 > por foto (visão computacional).
 
+> **Pasta `leroy-guide-repo/`:** é uma cópia idêntica do site. Ela existe porque os projetos
+> `leroy-guide-cyy6` e `leroy-guide-mvp` na Vercel usam essa pasta como *Root Directory*.
+> Para eliminar a cópia, mude o Root Directory desses projetos para a raiz e apague a pasta.
+
 ## Rodando localmente
 
 ```bash

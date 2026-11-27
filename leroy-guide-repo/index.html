@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Leroy Guide — assistente de loja com IA acessado por QR Code: encontra o corredor exato, calcula materiais, tira dúvidas técnicas e monta a lista de compras. MVP do Challenge Leroy Merlin / FIAP.">
+<meta name="theme-color" content="#212121">
+<title>Leroy Guide · Assistente de Loja</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2367AC45'/%3E%3Ctext x='16' y='22' font-size='15' font-family='Georgia' text-anchor='middle' fill='white'%3ELG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Texto lateral (só aparece no desktop) -->
+<aside class="side-info" aria-label="Sobre o projeto">
+  <div class="eyebrow">Challenge Leroy Merlin · FIAP 2026</div>
+  <h2>O vendedor especialista no bolso do cliente.</h2>
+  <p>Um QR Code em cada corredor abre o Leroy Guide direto no navegador, sem instalar nada.</p>
+  <ul>
+    <li>📍 <span><b>Corredor e prateleira exatos</b>, com rota no mapa da loja</span></li>
+    <li>🧮 <span><b>Calcula o material</b> do projeto a partir dos m²</span></li>
+    <li>🔧 <span><b>Responde dúvidas técnicas</b> em linguagem simples</span></li>
+    <li>📋 <span><b>Lista de compras</b> ordenada pelo caminho na loja</span></li>
+    <li>📊 <span><b>Dados para a loja</b>: o que o cliente procura e não encontra</span></li>
+  </ul>
+  <p style="margin-bottom:8px;font-size:12px;">Simular QR Code de outro corredor:</p>
+  <div class="side-qr">
+    <a href="?c=04">QR · Corredor 04</a>
+    <a href="?c=09">QR · Corredor 09</a>
+    <a href="?c=14">QR · Corredor 14</a>
+    <a href="?">QR · Entrada</a>
+  </div>
+</aside>
+
+<div class="device-outer">
+  <div class="device-frame">
+    <div class="device-notch"></div>
+    <div class="device-screen" id="screen">
+
+      <!-- ═══════════ INÍCIO ═══════════ -->
+      <section class="view" id="view-start" aria-label="Início">
+        <div class="status-bar"><span>9:41</span><div class="status-icons" aria-hidden="true">
+          <svg width="16" height="10" viewBox="0 0 16 10" fill="currentColor"><rect y="6" width="3" height="4" rx=".5"/><rect x="4" y="4" width="3" height="6" rx=".5"/><rect x="8" y="2" width="3" height="8" rx=".5"/><rect x="12" width="3" height="10" rx=".5"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="2.5" stroke="currentColor" opacity=".35"/><rect x="2" y="2" width="17" height="8" rx="1.5" fill="currentColor"/></svg>
+        </div></div>
+
+        <div class="start-content">
+          <div class="qr-badge" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="12" height="12" rx="2" stroke="#67AC45" stroke-width="1.8"/><rect x="5" y="5" width="6" height="6" rx="1" fill="#67AC45"/><rect x="18" y="2" width="12" height="12" rx="2" stroke="#67AC45" stroke-width="1.8"/><rect x="21" y="5" width="6" height="6" rx="1" fill="#67AC45"/><rect x="2" y="18" width="12" height="12" rx="2" stroke="#67AC45" stroke-width="1.8"/><rect x="5" y="21" width="6" height="6" rx="1" fill="#67AC45"/><rect x="18" y="18" width="3" height="3" fill="#67AC45"/><rect x="23" y="18" width="3" height="3" fill="#67AC45"/><rect x="27" y="18" width="3" height="3" fill="#67AC45"/><rect x="18" y="23" width="3" height="3" fill="#67AC45"/><rect x="27" y="23" width="3" height="3" fill="#67AC45"/><rect x="23" y="27" width="7" height="3" fill="#67AC45"/></svg>
+          </div>
+          <p class="scan-confirm" id="scan-confirm">✓ QR Code escaneado</p>
+          <h1 class="brand-name">Leroy Guide</h1>
+          <p class="brand-sub">Assistente de Loja com Inteligência Artificial</p>
+          <div class="store-tag">
+            <svg width="12" height="13" viewBox="0 0 12 13" fill="none" aria-hidden="true"><circle cx="6" cy="5.5" r="2" stroke="#9A9A95" stroke-width="1.5"/><path d="M6 1.5C3.8 1.5 2 3.3 2 5.5c0 2.5 4 6.5 4 6.5s4-4 4-6.5c0-2.2-1.8-4-4-4Z" stroke="#9A9A95" stroke-width="1.5"/></svg>
+            <span><strong>Leroy Merlin</strong> · <span id="start-loc">Av. Paulista, SP</span></span>
+          </div>
+
+          <div class="features-grid">
+            <button class="feature-item" data-go="search"><span class="feature-icon">📍</span><div class="feature-label">Corredor exato</div><div class="feature-desc">Ache qualquer produto na loja</div></button>
+            <button class="feature-item" data-go="chat" data-ask="projeto"><span class="feature-icon">🧮</span><div class="feature-label">Calcular projeto</div><div class="feature-desc">Quanto material comprar</div></button>
+            <button class="feature-item" data-go="chat" data-ask="duvida"><span class="feature-icon">🔧</span><div class="feature-label">Dúvida técnica</div><div class="feature-desc">Resposta na hora, sem fila</div></button>
+            <button class="feature-item" data-go="list"><span class="feature-icon">📋</span><div class="feature-label">Minha lista</div><div class="feature-desc">Na ordem dos corredores</div></button>
+          </div>
+
+          <button class="btn-primary btn-start" id="btn-start">
+            Falar com o assistente
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+
+          <div class="start-foot">
+            <button class="resume-pill" id="resume-pill" hidden></button>
+            <button class="link-btn" id="btn-admin">Área do gestor da loja (demo)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════ APP ═══════════ -->
+      <section class="view hidden" id="view-app" aria-label="Assistente">
+        <div class="status-bar"><span>9:41</span><div class="status-icons" aria-hidden="true">
+          <svg width="16" height="10" viewBox="0 0 16 10" fill="currentColor"><rect y="6" width="3" height="4" rx=".5"/><rect x="4" y="4" width="3" height="6" rx=".5"/><rect x="8" y="2" width="3" height="8" rx=".5"/><rect x="12" width="3" height="10" rx=".5"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="2.5" stroke="currentColor" opacity=".35"/><rect x="2" y="2" width="17" height="8" rx="1.5" fill="currentColor"/></svg>
+        </div></div>
+
+        <header class="app-header">
+          <button class="icon-btn" id="btn-home" aria-label="Voltar ao início">
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M9.5 3L5 7.5L9.5 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="app-header-info">
+            <div class="app-title" id="app-title">Leroy Guide</div>
+            <div class="app-sub"><span class="status-dot"></span><span id="app-sub">Online · Av. Paulista</span></div>
+          </div>
+          <button class="help-btn" id="btn-help" aria-label="Chamar um atendente">🙋 Atendente</button>
+        </header>
+
+        <main class="panels">
+          <!-- Chat -->
+          <section class="panel active" id="panel-chat" aria-label="Chat">
+            <div class="messages-area" id="messages" aria-live="polite">
+              <div class="typing" id="typing"><span></span><span></span><span></span></div>
+            </div>
+            <div class="quick-replies" id="chips"></div>
+            <form class="chat-input-area" id="chat-form" autocomplete="off">
+              <input class="chat-input" id="chat-input" type="text" placeholder="Ex.: onde fica a argamassa AC-III?" aria-label="Mensagem">
+              <button type="button" class="btn-mic" id="btn-mic" aria-label="Falar" hidden>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>
+              </button>
+              <button type="submit" class="btn-send" aria-label="Enviar">
+                <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M2 8.5L15 1.5L8.5 15.5L7.5 9L2 8.5Z" fill="white"/></svg>
+              </button>
+            </form>
+          </section>
+
+          <!-- Busca -->
+          <section class="panel" id="panel-search" aria-label="Buscar produtos">
+            <div class="search-top">
+              <div class="search-box">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A9A95" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="search-input" type="search" placeholder="Busque com suas palavras: privada, fio, cola…" aria-label="Buscar produto">
+              </div>
+            </div>
+            <div class="cat-chips" id="cat-chips"></div>
+            <div class="panel-scroll" id="search-results"></div>
+          </section>
+
+          <!-- Mapa -->
+          <section class="panel" id="panel-map" aria-label="Mapa da loja">
+            <div class="panel-scroll">
+              <div class="map-wrap"><svg class="map-svg" id="map-svg" viewBox="0 0 320 300" role="img" aria-label="Mapa da loja"></svg>
+                <div class="map-legend-inline"><span><i style="background:#3B82F6"></i>Você está aqui</span><span><i style="background:var(--green)"></i>Destino</span><span><i style="background:var(--orange)"></i>Rota</span></div>
+              </div>
+              <div class="map-info" id="map-info"></div>
+              <div class="corr-list" id="corr-list"></div>
+            </div>
+          </section>
+
+          <!-- Lista -->
+          <section class="panel" id="panel-list" aria-label="Lista de compras">
+            <div class="panel-scroll" id="list-body"></div>
+          </section>
+        </main>
+
+        <nav class="tabbar" aria-label="Navegação">
+          <button class="tab active" data-tab="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>Assistente</button>
+          <button class="tab" data-tab="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Buscar</button>
+          <button class="tab" data-tab="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</button>
+          <button class="tab" data-tab="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Lista<span class="tab-badge" id="list-badge"></span></button>
+        </nav>
+      </section>
+
+      <!-- ═══════════ PAINEL DO GESTOR ═══════════ -->
+      <section class="view hidden" id="view-admin" aria-label="Painel do gestor">
+        <div class="status-bar"><span>9:41</span><span></span></div>
+        <header class="admin-head">
+          <button class="icon-btn" id="btn-admin-back" aria-label="Voltar">
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M9.5 3L5 7.5L9.5 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="app-header-info">
+            <div class="app-title">Painel do gestor</div>
+            <div class="app-sub">Dados coletados pelo Leroy Guide · Av. Paulista</div>
+          </div>
+        </header>
+        <div class="panel-scroll" id="admin-body"></div>
+      </section>
+
+      <!-- Avaliação -->
+      <div class="sheet-bg" id="sheet-bg" aria-hidden="true">
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+          <h3 id="sheet-title">Como foi sua visita?</h3>
+          <p>Sua avaliação ajuda a loja a melhorar o atendimento.</p>
+          <div class="stars" id="stars"></div>
+          <textarea id="rating-text" placeholder="Quer deixar um comentário? (opcional)"></textarea>
+          <button class="btn-primary" id="btn-rate">Enviar avaliação</button>
+          <button class="link-btn" id="btn-rate-skip" style="display:block;margin:12px auto 0;">Agora não</button>
+        </div>
+      </div>
+
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+  </div>
+  <div class="device-label">Leroy Guide · MVP Sprint 2 · FIAP 2026</div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
