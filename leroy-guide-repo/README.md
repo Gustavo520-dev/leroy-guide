@@ -71,9 +71,9 @@ Persistência com `localStorage`. Entrada por voz com a Web Speech API. Deploy e
 
 ## Rodando localmente
 
+Na pasta do projeto (a que tem o `index.html`):
+
 ```bash
-git clone https://github.com/Gustavo520-dev/leroy-guide
-cd leroy-guide
 python3 -m http.server 8000
 ```
 
