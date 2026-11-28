@@ -494,6 +494,7 @@ function mostrarRotaLista(){
   mapaFoco = null;
   mapaAlvos = [...new Set(Lista.rota().filter(x => !x.ok).map(x => PRODUTO[x.id].c))];
   if (!mapaAlvos.length) mapaAlvos = [...new Set(Lista.rota().map(x => PRODUTO[x.id].c))];
+  if (mapaAlvos.length === 1){ mapaFoco = { c: mapaAlvos[0] }; mapaAlvos = []; }
   setTab('map');
 }
 
