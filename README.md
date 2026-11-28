@@ -49,7 +49,7 @@ o corredor onde o cliente está (`?c=04`), então o assistente sabe de onde ele 
 ```
 index.html        estrutura das telas (início, assistente, busca, mapa, lista, painel)
 css/style.css     estilos (mobile first, moldura de celular no desktop)
-js/data.js        catálogo (60 produtos), corredores, sinônimos, base técnica, projetos
+js/data.js        catálogo (64 produtos), corredores, sinônimos, base técnica, projetos
 js/engine.js      busca, interpretação de intenção, calculadora, lista e coleta de dados
 js/app.js         interface e navegação
 ```
@@ -61,7 +61,7 @@ Persistência com `localStorage`. Entrada por voz com a Web Speech API. Deploy e
 
 > **Sobre a IA no MVP:** a interpretação das mensagens é feita localmente por um motor de regras
 > (normalização, sinônimos, pontuação por relevância e distância de edição). O catálogo é uma amostra
-> de 60 produtos de uma loja fictícia. Próximos passos: busca semântica com embeddings sobre o catálogo
+> de 64 produtos de uma loja fictícia. Próximos passos: busca semântica com embeddings sobre o catálogo
 > real, LLM para respostas técnicas, integração com o estoque em tempo real e identificação de produto
 > por foto (visão computacional).
 
